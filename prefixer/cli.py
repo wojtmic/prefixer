@@ -231,6 +231,8 @@ def prefixer(ctx, app_id: str, quiet: bool):
 
         prefix = provider_objs[provider_idx].get_prefix_by_index(local_index)
 
+    if prefix is None: raise NoPrefixError
+
     if not quiet:
         click.echo(f'Targeting => {click.style(prefix.name, fg='bright_blue')}')
         click.echo(f'Prefix Path => {click.style(prefix.pfx_path, fg='bright_blue')}')
